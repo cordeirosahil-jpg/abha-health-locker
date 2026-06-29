@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHA Health Locker — Product Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --teal-dark: #0a5c46;
+    --teal-mid: #0f6e56;
+    --teal-light: #1d9e75;
+    --teal-pale: #e1f5ee;
+    --teal-xpale: #f0faf6;
+    --ink: #1a1a1a;
+    --ink-2: #3d3d3a;
+    --ink-3: #6b6b68;
+    --ink-4: #9b9b97;
+    --line: #e4e4e0;
+    --line-2: #f0f0ec;
+    --surface: #ffffff;
+    --page: #f6f6f2;
+    --amber: #854f0b;
+    --amber-pale: #faeeda;
+    --blue: #185fa5;
+    --blue-pale: #e6f1fb;
+    --coral: #993c1d;
+    --coral-pale: #faece7;
+    --danger: #a32d2d;
+    --danger-pale: #fcebeb;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 8px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 56px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--teal-mid);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark i { color: #fff; font-size: 17px; }
+  .nav-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .nav-sub { font-size: 11px; color: var(--ink-4); margin-top: -1px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-link {
+    font-size: 13px; color: var(--ink-3); padding: 6px 12px;
+    border-radius: var(--radius); text-decoration: none;
+    cursor: pointer; background: none; border: none; font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-link:hover { background: var(--line-2); color: var(--ink); }
+  .nav-link.active { background: var(--teal-pale); color: var(--teal-dark); font-weight: 500; }
+  .proto-pill {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: var(--amber-pale); color: var(--amber); font-weight: 500; margin-left: 8px;
+  }
+
+  /* ── PAGE SECTIONS ── */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 60%, #1b8a6a 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 4px 14px; font-size: 12px; color: rgba(255,255,255,0.9);
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 600; color: #fff; line-height: 1.2; margin-bottom: 12px; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 24px; }
+  .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff; color: var(--teal-dark); border: none;
+    padding: 10px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 10px 20px; border-radius: var(--radius); font-size: 14px;
+    cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── DASHBOARD SHELL ── */
+  .dash-wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+  .proto-banner {
+    background: var(--amber-pale); border: 1px solid #f0c070;
+    border-radius: var(--radius); padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--amber); margin-bottom: 20px;
+  }
+  .proto-banner i { font-size: 16px; flex-shrink: 0; }
+
+  .profile-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 20px 24px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .profile-left { display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--teal-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 600; color: var(--teal-dark); flex-shrink: 0;
+  }
+  .profile-name { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .profile-abha {
+    font-size: 12px; color: var(--ink-4); margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.4px;
+  }
+  .profile-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    border: 1px solid var(--line); color: var(--ink-3);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .verified-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    background: var(--teal-pale); color: var(--teal-dark); font-weight: 500;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .qr-area { text-align: center; flex-shrink: 0; }
+  .qr-box {
+    width: 68px; height: 68px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--page);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .qr-box:hover { border-color: var(--teal-light); }
+  .qr-box i { font-size: 38px; color: var(--ink-4); }
+  .qr-label { font-size: 10px; color: var(--ink-4); margin-top: 5px; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 11px; color: var(--ink-4); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-val { font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--ink-4); margin-top: 3px; }
+
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .tab-btn {
+    font-size: 13px; font-weight: 500; color: var(--ink-3);
+    padding: 9px 16px; border: none; background: none;
+    cursor: pointer; font-family: inherit; border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--teal-dark); border-bottom-color: var(--teal-mid); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow);
+  }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .card-title { font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .card-action { font-size: 12px; color: var(--blue); cursor: pointer; background: none; border: none; font-family: inherit; }
+
+  .record-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; border-bottom: 1px solid var(--line-2);
+  }
+  .record-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .record-left { display: flex; align-items: center; gap: 10px; }
+  .rec-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .rec-icon.teal { background: var(--teal-pale); }
+  .rec-icon.teal i { color: var(--teal-dark); font-size: 16px; }
+  .rec-icon.amber { background: var(--amber-pale); }
+  .rec-icon.amber i { color: var(--amber); font-size: 16px; }
+  .rec-icon.blue { background: var(--blue-pale); }
+  .rec-icon.blue i { color: var(--blue); font-size: 16px; }
+  .rec-icon.coral { background: var(--coral-pale); }
+  .rec-icon.coral i { color: var(--coral); font-size: 16px; }
+  .rec-name { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .rec-date { font-size: 11px; color: var(--ink-4); margin-top: 1px; }
+  .badge {
+    font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge.new { background: var(--blue-pale); color: var(--blue); }
+  .badge.old { background: var(--line-2); color: var(--ink-4); border: 1px solid var(--line); }
+  .badge.success { background: var(--teal-pale); color: var(--teal-dark); }
+
+  .auth-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: var(--radius);
+    background: var(--page); margin-bottom: 6px; font-size: 13px;
+  }
+  .auth-row:last-child { margin-bottom: 0; }
+  .auth-left { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .auth-left i { color: var(--ink-4); font-size: 15px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.on { background: var(--teal-light); }
+  .dot.off { background: var(--line); }
+
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .action-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--page);
+    cursor: pointer; font-size: 13px; color: var(--ink);
+    font-family: inherit; transition: background 0.15s, border-color 0.15s;
+  }
+  .action-btn:hover { background: var(--surface); border-color: var(--ink-4); }
+  .action-btn i { font-size: 15px; color: var(--ink-4); }
+  .action-btn.danger { color: var(--danger); }
+  .action-btn.danger i { color: var(--danger); }
+
+  .consent-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--line-2); gap: 10px;
+  }
+  .consent-row:last-child { border-bottom: none; }
+  .consent-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .consent-scope { font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+  .consent-right { text-align: right; flex-shrink: 0; }
+  .consent-exp { font-size: 11px; color: var(--ink-4); }
+  .revoke-btn {
+    font-size: 11px; color: var(--coral); cursor: pointer;
+    background: none; border: none; font-family: inherit; margin-top: 3px;
+    display: block;
+  }
+  .revoked { opacity: 0.4; pointer-events: none; }
+
+  .api-footer {
+    margin-top: 20px; padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .api-footer-label { font-size: 11px; color: var(--ink-4); margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 0.4px; }
+  .api-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .api-pill {
+    font-size: 11px; font-family: 'JetBrains Mono', monospace;
+    padding: 4px 10px; border-radius: 20px;
+    background: var(--page); border: 1px solid var(--line);
+    color: var(--ink-3); white-space: nowrap;
+  }
+
+  /* ── DOCS SECTION ── */
+  .docs-wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
+  .docs-hero {
+    margin-bottom: 32px;
+  }
+  .docs-hero h2 { font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .docs-hero p { font-size: 15px; color: var(--ink-3); max-width: 560px; }
+
+  .docs-grid { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+  .docs-nav { position: sticky; top: 76px; }
+  .docs-nav-section { font-size: 11px; font-weight: 600; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 6px; }
+  .docs-nav-section:first-child { margin-top: 0; }
+  .docs-nav-link {
+    display: block; font-size: 13px; color: var(--ink-3); padding: 5px 10px;
+    border-radius: var(--radius); text-decoration: none; cursor: pointer;
+    background: none; border: none; width: 100%; text-align: left;
+    font-family: inherit; transition: background 0.1s, color 0.1s;
+  }
+  .docs-nav-link:hover { background: var(--line-2); color: var(--ink); }
+  .docs-nav-link.active { background: var(--teal-pale); color: var(--teal-dark); font-weight: 500; }
+
+  .docs-content { min-width: 0; }
+  .doc-section { display: none; }
+  .doc-section.active { display: block; }
+
+  .doc-section h3 {
+    font-size: 20px; font-weight: 600; color: var(--ink);
+    margin-bottom: 10px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-section h4 { font-size: 15px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; }
+  .doc-section p { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-bottom: 12px; }
+  .doc-section ul, .doc-section ol { padding-left: 20px; margin-bottom: 12px; }
+  .doc-section li { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-bottom: 4px; }
+
+  .api-block {
+    background: #f8f8f5; border: 1px solid var(--line);
+    border-radius: var(--radius-lg); overflow: hidden; margin: 14px 0;
+  }
+  .api-block-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .method-pill {
+    font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .method-pill.get { background: var(--blue-pale); color: var(--blue); }
+  .method-pill.post { background: var(--teal-pale); color: var(--teal-dark); }
+  .endpoint-path {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink);
+  }
+  .api-desc { font-size: 13px; color: var(--ink-3); padding: 12px 16px; }
+
+  .flow-steps { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+  .flow-step {
+    display: flex; gap: 14px;
+    padding-bottom: 16px; position: relative;
+  }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-step::before {
+    content: ''; position: absolute; left: 15px; top: 32px;
+    width: 1px; height: calc(100% - 16px); background: var(--line);
+  }
+  .flow-step:last-child::before { display: none; }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--teal-pale); color: var(--teal-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .step-content { padding-top: 4px; }
+  .step-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .step-desc { font-size: 13px; color: var(--ink-3); }
+  .step-code {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    background: var(--page); border: 1px solid var(--line);
+    border-radius: 4px; padding: 2px 7px; color: var(--ink-3);
+    display: inline-block; margin-top: 4px;
+  }
+
+  .info-box {
+    background: var(--blue-pale); border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px; margin: 14px 0; font-size: 13px; color: var(--ink-2);
+  }
+  .warn-box {
+    background: var(--amber-pale); border-left: 3px solid #e8a020;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px; margin: 14px 0; font-size: 13px; color: var(--ink-2);
+  }
+
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .feature-card {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; background: var(--surface);
+  }
+  .feature-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .feature-icon i { color: var(--teal-dark); font-size: 18px; }
+  .feature-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .feature-desc { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; padding: 8px 12px;
+    background: var(--page); border-bottom: 1px solid var(--line);
+    font-weight: 600; color: var(--ink-3); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  td {
+    padding: 9px 12px; border-bottom: 1px solid var(--line-2);
+    color: var(--ink-2); vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td code, th code {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    background: var(--page); border: 1px solid var(--line);
+    border-radius: 3px; padding: 1px 5px; color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line); background: var(--surface);
+    padding: 20px 24px; text-align: center;
+    font-size: 12px; color: var(--ink-4); margin-top: 48px;
+  }
+  footer a { color: var(--teal-mid); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .docs-grid { grid-template-columns: 1fr; }
+    .docs-nav { position: static; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+    .profile-card { flex-direction: column; }
+    .action-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('dashboard')">
+      <div class="logo-mark"><i class="ti ti-activity-heartbeat"></i></div>
+      <div>
+        <div class="nav-title">ABHA Health Locker</div>
+        <div class="nav-sub">Ayushman Bharat Digital Mission</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link active" id="nav-dashboard" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="nav-link" id="nav-docs" onclick="showPage('docs')">Documentation</button>
+      <span class="proto-pill">Prototype</span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+     DASHBOARD PAGE
+═══════════════════════════════════════════════════ -->
+<div class="page-section active" id="page-dashboard">
+
+  <div style="background: linear-gradient(135deg, #0a5c46, #0f6e56); padding: 32px 24px 28px; text-align: center;">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 14px;font-size:12px;color:rgba(255,255,255,0.9);margin-bottom:12px;">
+      <i class="ti ti-shield-check" style="font-size:13px;"></i>
+      Aadhaar-verified account
+    </div>
+    <h1 style="font-size:28px;font-weight:600;color:#fff;margin-bottom:8px;">Your health, in one place</h1>
+    <p style="font-size:15px;color:rgba(255,255,255,0.7);max-width:460px;margin:0 auto 20px;">Unified health records, consent management, and identity — powered by ABDM's ABHA APIs.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="showPage('docs')"><i class="ti ti-book"></i> Read the docs</button>
+      <a href="https://sandbox.abdm.gov.in/docs/healthid" target="_blank" rel="noopener" class="btn-ghost"><i class="ti ti-external-link"></i> ABDM sandbox</a>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <div class="proto-banner">
+      <i class="ti ti-flask"></i>
+      <strong>Prototype —</strong>&nbsp;data mirrors real ABHA API response structures. No live API calls are made. Built to demonstrate what's possible with ABDM's APIs.
+    </div>
+
+    <!-- Profile card -->
+    <div class="profile-card">
+      <div class="profile-left">
+        <div class="avatar">RK</div>
+        <div>
+          <div class="profile-name">Rajesh Kumar</div>
+          <div class="profile-abha">91-1234-5678-9012</div>
+          <div class="profile-tags">
+            <span class="verified-tag"><i class="ti ti-shield-check" style="font-size:11px;"></i> Aadhaar verified</span>
+            <span class="tag"><i class="ti ti-map-pin" style="font-size:11px;"></i> Delhi</span>
+            <span class="tag">Male · 34 yrs</span>
+            <span class="tag"><i class="ti ti-phone" style="font-size:11px;"></i> +91 98765 43210</span>
+          </div>
+        </div>
+      </div>
+      <div class="qr-area">
+        <div class="qr-box" title="QR code for facility scan">
+          <i class="ti ti-qrcode"></i>
+        </div>
+        <div class="qr-label">Scan at facility</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Health records</div>
+        <div class="stat-val">12</div>
+        <div class="stat-sub">across 4 facilities</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active consents</div>
+        <div class="stat-val">3</div>
+        <div class="stat-sub">2 expire this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last visit</div>
+        <div class="stat-val" style="font-size:15px;padding-top:4px;">AIIMS Delhi</div>
+        <div class="stat-sub">18 Jun 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ABHA address</div>
+        <div class="stat-val" style="font-size:13px;padding-top:5px;font-family:'JetBrains Mono',monospace;">rajesh@abdm</div>
+        <div class="stat-sub">Verified</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="showTab('records', this)" role="tab" aria-selected="true">Health records</button>
+      <button class="tab-btn" onclick="showTab('consents', this)" role="tab" aria-selected="false">Consents</button>
+      <button class="tab-btn" onclick="showTab('account', this)" role="tab" aria-selected="false">Account</button>
+    </div>
+
+    <!-- Tab: Records -->
+    <div id="tab-records">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent records</span>
+            <button class="card-action">See all</button>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon teal"><i class="ti ti-report-medical"></i></div>
+              <div>
+                <div class="rec-name">Discharge summary</div>
+                <div class="rec-date">AIIMS Delhi · 18 Jun 2025</div>
+              </div>
+            </div>
+            <span class="badge new">New</span>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon blue"><i class="ti ti-test-pipe"></i></div>
+              <div>
+                <div class="rec-name">Blood panel (CBC)</div>
+                <div class="rec-date">Metropolis Labs · 10 Jun 2025</div>
+              </div>
+            </div>
+            <span class="badge old">Viewed</span>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon amber"><i class="ti ti-pill"></i></div>
+              <div>
+                <div class="rec-name">Prescription</div>
+                <div class="rec-date">Apollo Clinic · 2 Jun 2025</div>
+              </div>
+            </div>
+            <span class="badge old">Viewed</span>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon coral"><i class="ti ti-scan"></i></div>
+              <div>
+                <div class="rec-name">Chest X-ray</div>
+                <div class="rec-date">AIIMS Delhi · 28 May 2025</div>
+              </div>
+            </div>
+            <span class="badge old">Viewed</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Linked facilities</span>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon teal"><i class="ti ti-building-hospital"></i></div>
+              <div>
+                <div class="rec-name">AIIMS Delhi</div>
+                <div class="rec-date">5 records · Last: 18 Jun 2025</div>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right" style="color:#c0c0bb;"></i>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon blue"><i class="ti ti-building-community"></i></div>
+              <div>
+                <div class="rec-name">Apollo Clinic, Vasant Kunj</div>
+                <div class="rec-date">3 records · Last: 2 Jun 2025</div>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right" style="color:#c0c0bb;"></i>
+          </div>
+          <div class="record-row">
+            <div class="record-left">
+              <div class="rec-icon amber"><i class="ti ti-microscope"></i></div>
+              <div>
+                <div class="rec-name">Metropolis Labs</div>
+                <div class="rec-date">4 records · Last: 10 Jun 2025</div>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right" style="color:#c0c0bb;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Consents -->
+    <div id="tab-consents" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Active consents</span>
+          <button class="card-action">+ Grant new</button>
+        </div>
+        <div class="consent-row" id="cr1">
+          <div>
+            <div class="consent-name">AIIMS Delhi — Cardiology</div>
+            <div class="consent-scope">View: Discharge summaries, prescriptions</div>
+          </div>
+          <div class="consent-right">
+            <div class="consent-exp">Expires 30 Jun 2025</div>
+            <button class="revoke-btn" onclick="revokeConsent('cr1')">Revoke</button>
+          </div>
+        </div>
+        <div class="consent-row" id="cr2">
+          <div>
+            <div class="consent-name">Apollo 24|7 App</div>
+            <div class="consent-scope">View: Lab results, diagnostics</div>
+          </div>
+          <div class="consent-right">
+            <div class="consent-exp">Expires 15 Jul 2025</div>
+            <button class="revoke-btn" onclick="revokeConsent('cr2')">Revoke</button>
+          </div>
+        </div>
+        <div class="consent-row" id="cr3">
+          <div>
+            <div class="consent-name">Metropolis Patient Portal</div>
+            <div class="consent-scope">View: Lab reports only</div>
+          </div>
+          <div class="consent-right">
+            <div class="consent-exp">Expires 1 Aug 2025</div>
+            <button class="revoke-btn" onclick="revokeConsent('cr3')">Revoke</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Account -->
+    <div id="tab-account" style="display:none;">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Auth methods</span></div>
+          <div class="auth-row">
+            <div class="auth-left"><i class="ti ti-fingerprint"></i>Aadhaar OTP</div>
+            <div class="dot on"></div>
+          </div>
+          <div class="auth-row">
+            <div class="auth-left"><i class="ti ti-device-mobile"></i>Mobile OTP</div>
+            <div class="dot on"></div>
+          </div>
+          <div class="auth-row">
+            <div class="auth-left"><i class="ti ti-mail"></i>Email OTP</div>
+            <div class="dot off"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Account actions</span></div>
+          <div class="action-grid">
+            <button class="action-btn"><i class="ti ti-device-mobile"></i>Update mobile</button>
+            <button class="action-btn"><i class="ti ti-mail"></i>Update email</button>
+            <button class="action-btn"><i class="ti ti-player-pause"></i>Deactivate</button>
+            <button class="action-btn danger"><i class="ti ti-trash"></i>Delete ABHA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Footer -->
+    <div class="api-footer">
+      <div class="api-footer-label">ABDM API endpoints powering this view</div>
+      <div class="api-pills">
+        <span class="api-pill">GET v1/account/profile</span>
+        <span class="api-pill">GET v1/account/qrCode</span>
+        <span class="api-pill">v1/registration/aadhaar/generateOtp</span>
+        <span class="api-pill">v2/auth/init</span>
+        <span class="api-pill">v2/account/profile/deactivate</span>
+        <span class="api-pill">v2/account/profile/delete</span>
+        <span class="api-pill">v2/account/email/verification/send/otp</span>
+        <span class="api-pill">v2/account/change/mobile/new/generateOTP</span>
+      </div>
+    </div>
+  </div>
+</div><!-- end page-dashboard -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     DOCS PAGE
+═══════════════════════════════════════════════════ -->
+<div class="page-section" id="page-docs">
+  <div class="docs-wrap">
+    <div class="docs-hero">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:var(--teal-pale);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--teal-dark);font-weight:500;margin-bottom:12px;">
+        <i class="ti ti-book" style="font-size:13px;"></i> API Documentation
+      </div>
+      <h2>ABHA (Health ID) API — Milestone 1</h2>
+      <p>A product-layer overview of the ABDM APIs for building patient-facing health applications in India's digital health ecosystem.</p>
+    </div>
+
+    <div class="docs-grid">
+      <!-- Sidebar nav -->
+      <div class="docs-nav">
+        <div class="docs-nav-section">Overview</div>
+        <button class="docs-nav-link active" onclick="showDoc('intro', this)">What is ABHA?</button>
+        <button class="docs-nav-link" onclick="showDoc('architecture', this)">System architecture</button>
+        <button class="docs-nav-link" onclick="showDoc('prerequisites', this)">Prerequisites</button>
+        <div class="docs-nav-section">Core flows</div>
+        <button class="docs-nav-link" onclick="showDoc('registration', this)">Registration</button>
+        <button class="docs-nav-link" onclick="showDoc('login', this)">Login &amp; authentication</button>
+        <button class="docs-nav-link" onclick="showDoc('profile', this)">User profile</button>
+        <button class="docs-nav-link" onclick="showDoc('lifecycle', this)">Account lifecycle</button>
+        <div class="docs-nav-section">Reference</div>
+        <button class="docs-nav-link" onclick="showDoc('api-summary', this)">API summary</button>
+        <button class="docs-nav-link" onclick="showDoc('errors', this)">Error codes</button>
+      </div>
+
+      <!-- Doc content panes -->
+      <div class="docs-content">
+
+        <!-- INTRO -->
+        <div class="doc-section active" id="doc-intro">
+          <h3>What is ABHA?</h3>
+          <p>Ayushman Bharat Health Account (ABHA), formerly known as Health ID, is a foundational layer of India's <strong>Ayushman Bharat Digital Mission (ABDM)</strong>. It serves three core purposes:</p>
+          <ul>
+            <li><strong>Unique identification</strong> — every citizen gets a 14-digit ABHA number</li>
+            <li><strong>Authentication</strong> — verified via Aadhaar OTP, biometric, or mobile OTP</li>
+            <li><strong>Health record threading</strong> — links records across hospitals, labs, and apps with explicit patient consent</li>
+          </ul>
+          <div class="info-box">
+            <strong>PM context:</strong> ABHA is to Indian healthcare what a UPI ID is to payments — a portable, citizen-owned identifier that allows any participating system to interoperate. The APIs documented here are what you integrate to participate in this network.
+          </div>
+
+          <h4>What this prototype demonstrates</h4>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="ti ti-id-badge"></i></div>
+              <div class="feature-name">Verified identity</div>
+              <div class="feature-desc">ABHA number, address, Aadhaar-linked status, and QR code — all from a single profile API call.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="ti ti-file-medical"></i></div>
+              <div class="feature-name">Health records</div>
+              <div class="feature-desc">Aggregated records across facilities with record type, date, and facility context.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="ti ti-lock-access"></i></div>
+              <div class="feature-name">Consent management</div>
+              <div class="feature-desc">Grant and revoke access to health records for hospitals and third-party apps.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="ti ti-settings"></i></div>
+              <div class="feature-name">Account lifecycle</div>
+              <div class="feature-desc">Update mobile/email, deactivate (reversible), or permanently delete the ABHA.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHITECTURE -->
+        <div class="doc-section" id="doc-architecture">
+          <h3>System architecture</h3>
+          <p>The ABHA ecosystem involves four key actors. Understanding who does what is essential for building the right integration.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Actor</th><th>Role</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Citizen</strong></td><td>Creates and owns the ABHA. Controls consent.</td><td>Rajesh Kumar (patient)</td></tr>
+                <tr><td><strong>HIP</strong> — Health Information Provider</td><td>Generates and shares health records linked to ABHA.</td><td>AIIMS Delhi, Metropolis Labs</td></tr>
+                <tr><td><strong>HIU</strong> — Health Information User</td><td>Requests access to health records after consent.</td><td>Apollo 24|7 app, insurance co.</td></tr>
+                <tr><td><strong>NHA / ABDM Gateway</strong></td><td>Neutral router. Validates identity, routes consent.</td><td>The ABHA server (Health ID server)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Security model</h4>
+          <p>All API calls require two headers:</p>
+          <ul>
+            <li><code>Authorization: Bearer {token}</code> — obtained after login flow</li>
+            <li><code>X-HIP-ID</code> — your registered facility/integrator ID</li>
+          </ul>
+          <p>Sensitive data (OTP, Aadhaar number, passwords) must be <strong>RSA-encrypted</strong> using the public certificate from <code>/v2/auth/cert</code> before transmission. Cipher: <code>RSA/ECB/PKCS1Padding</code>.</p>
+
+          <div class="warn-box">
+            <strong>Version note:</strong> Always use V2 APIs. V1 endpoints are still functional but will be deprecated. V2 introduces mandatory RSA encryption on sensitive fields.
+          </div>
+        </div>
+
+        <!-- PREREQUISITES -->
+        <div class="doc-section" id="doc-prerequisites">
+          <h3>Prerequisites</h3>
+          <p>Before calling any API, you need:</p>
+          <ol>
+            <li><strong>ABDM onboarding</strong> — register at <a href="https://sandbox.abdm.gov.in" target="_blank" rel="noopener">sandbox.abdm.gov.in</a>. Your <code>clientId</code> must have the <code>hid</code> role in the gateway.</li>
+            <li><strong>Authorization token + X-HIP-ID</strong> — passed on every request header.</li>
+            <li><strong>RSA public certificate</strong> — fetch from <code>GET /v2/auth/cert</code>. Used to encrypt OTPs and sensitive fields before sending.</li>
+            <li><strong>LGD codes</strong> — state and district codes for location fields. Fetch from the LGD directory linked in the ABDM docs.</li>
+          </ol>
+
+          <h4>Sandbox environment</h4>
+          <p>All development happens on the Healthidsbx environment. Base URL: <code>https://healthidsbx.abdm.gov.in/api</code>. Production migration requires NHA approval and a compliance review.</p>
+
+          <div class="info-box">
+            Full getting-started guide: <a href="https://sandbox.abdm.gov.in/docs/getting_started_with_apis" target="_blank" rel="noopener">sandbox.abdm.gov.in/docs/getting_started_with_apis</a>
+          </div>
+        </div>
+
+        <!-- REGISTRATION -->
+        <div class="doc-section" id="doc-registration">
+          <h3>Registration</h3>
+          <p>Three paths exist to create an ABHA. The right one depends on your user's available documents and the context (self-serve vs. assisted at a facility).</p>
+
+          <h4>Path A — Aadhaar OTP (recommended)</h4>
+          <p>The fastest path. Creates ABHA instantly. The user's Aadhaar-registered mobile must be accessible to receive the OTP.</p>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Generate Aadhaar OTP</div>
+                <div class="step-desc">Pass the Aadhaar number (RSA-encrypted). ABDM sends OTP to registered mobile.</div>
+                <div class="step-code">POST v1/registration/aadhaar/generateOtp</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Verify OTP</div>
+                <div class="step-desc">Submit OTP + txnId. Receive a new txnId.</div>
+                <div class="step-code">POST v1/registration/aadhaar/verifyOTP</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Verify mobile (if not Aadhaar-linked)</div>
+                <div class="step-desc">Optional step — generate and verify a mobile OTP for the number to be linked.</div>
+                <div class="step-code">POST v1/registration/aadhaar/generateMobileOTP → verifyMobileOTP</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Create Health ID</div>
+                <div class="step-desc">Pass txnId + demographic data. Receive ABHA number + auth token.</div>
+                <div class="step-code">POST v1/registration/aadhaar/createHealthIdWithPreVerified</div>
+              </div>
+            </div>
+          </div>
+
+          <h4>Path B — Aadhaar Biometric</h4>
+          <p>Requires a registered RD (biometric) device at the facility. The device captures fingerprints/iris, creates an encrypted PID block, which is passed directly to the API. Useful for assisted registration at hospitals where the user may not have mobile access.</p>
+
+          <h4>Path C — Other documents (DL / PAN)</h4>
+          <p>For users without Aadhaar. Collects Name, DOB, Gender + document number. The demographic details are matched against the DL/PAN database. Important difference: this path creates an <strong>Enrollment Number</strong>, not an ABHA. Conversion to ABHA requires manual verification at a participating facility.</p>
+
+          <div class="warn-box">
+            <strong>Key PM decision:</strong> Aadhaar path = instant ABHA. Document path = enrollment number → manual verification → ABHA. Build your onboarding flow to surface this distinction clearly to users.
+          </div>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="doc-section" id="doc-login">
+          <h3>Login &amp; authentication</h3>
+          <p>Two supported login methods. Both return an auth token valid for subsequent Profile API calls.</p>
+
+          <h4>Method 1 — Aadhaar OTP login</h4>
+          <p>OTP sent to the Aadhaar-linked mobile. Best for high-trust scenarios (e.g. hospital check-in).</p>
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill get">GET</span>
+              <span class="endpoint-path">v1/auth/cert</span>
+            </div>
+            <div class="api-desc">Fetch public certificate for encrypting sensitive data. Call this first on every session.</div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill post">POST</span>
+              <span class="endpoint-path">v1/search/searchByHealthId</span>
+            </div>
+            <div class="api-desc">Validate ABHA number exists (including permanently deleted HIDs). Returns account detail.</div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill post">POST</span>
+              <span class="endpoint-path">v2/auth/init</span>
+            </div>
+            <div class="api-desc">Initiate auth for a given ABHA + auth method. Returns txnId.</div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill post">POST</span>
+              <span class="endpoint-path">v1/auth/confirmWithAadhaarOtp</span>
+            </div>
+            <div class="api-desc">Submit OTP + txnId. Returns auth token on success.</div>
+          </div>
+
+          <h4>Method 2 — Mobile OTP login</h4>
+          <p>OTP sent to the mobile linked with the ABHA. Lower friction — preferred for consumer apps. Multiple ABHA numbers can be linked to one mobile; the user picks which account to log into after OTP verification.</p>
+
+          <h4>Retrieve a forgotten ABHA</h4>
+          <p>If a user can't recall their ABHA number, two recovery paths exist:</p>
+          <ul>
+            <li>Via Aadhaar OTP → <code>/v2/forgot/healthId/aadhaar/generateOtp</code> → <code>/v2/forgot/healthId/aadhaar</code></li>
+            <li>Via Mobile OTP + demographics → <code>/v1/forgot/healthId/mobile/generateOtp</code> → <code>/v1/forgot/healthId/mobile</code></li>
+          </ul>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="doc-section" id="doc-profile">
+          <h3>User profile</h3>
+          <p>Once logged in (auth token in hand), the profile APIs power the dashboard view in this prototype.</p>
+
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill get">GET</span>
+              <span class="endpoint-path">v1/account/profile</span>
+            </div>
+            <div class="api-desc">Returns full account detail: name, DOB, gender, address, email, mobile, ABHA number, linked auth methods, district/state codes, email verification status.</div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-header">
+              <span class="method-pill get">GET</span>
+              <span class="endpoint-path">v1/account/qrCode</span>
+            </div>
+            <div class="api-desc">Returns QR code as a byte array (PNG). Used for scan-at-facility flows. Display in-app or print on a health card.</div>
+          </div>
+
+          <h4>Update email</h4>
+          <p>Two-step OTP verification flow: send OTP to new email address → user enters OTP → email linked to ABHA.</p>
+
+          <h4>Update mobile</h4>
+          <p>Two sub-flows depending on verification method:</p>
+          <ul>
+            <li><strong>Via Aadhaar OTP:</strong> Verify new mobile OTP → verify Aadhaar OTP → update authenticated.</li>
+            <li><strong>Via old Mobile OTP:</strong> Verify new mobile OTP → verify old mobile OTP → update authenticated.</li>
+          </ul>
+          <p>Both paths converge at <code>v2/account/change/mobile/update/authentication</code>.</p>
+        </div>
+
+        <!-- LIFECYCLE -->
+        <div class="doc-section" id="doc-lifecycle">
+          <h3>Account lifecycle</h3>
+          <p>ABHA supports three end states: active, deactivated, and deleted. These are meaningfully different.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>State</th><th>Reversible?</th><th>Data retained?</th><th>ABDM access?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Active</strong></td><td>—</td><td>Yes</td><td>Full</td></tr>
+                <tr><td><strong>Deactivated</strong></td><td>Yes — via <code>v2/auth/reactivate</code></td><td>Yes</td><td>None during deactivation</td></tr>
+                <tr><td><strong>Deleted</strong></td><td><strong>No</strong></td><td>All demographic data deleted</td><td>None, ever</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warn-box">
+            <strong>Design implication:</strong> Deletion is permanent and should have a multi-step confirmation UI (confirm intent → OTP verification → final warning). Deactivation is the better default for users who want to "pause" their ABHA.
+          </div>
+
+          <h4>Deactivation flow</h4>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Generate OTP (Aadhaar or Mobile)</div>
+                <div class="step-code">POST v2/account/aadhaar/generateOTP — or — v2/account/mobile/generateOTP</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Submit deactivation request</div>
+                <div class="step-code">POST v2/account/profile/deactivate</div>
+              </div>
+            </div>
+          </div>
+
+          <h4>Reactivation flow</h4>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Initiate reactivation</div>
+                <div class="step-code">POST v2/auth/reactivate/init → returns txnId + mobile number</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Confirm with OTP</div>
+                <div class="step-code">POST v2/auth/reactivate → returns auth token on success</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API SUMMARY -->
+        <div class="doc-section" id="doc-api-summary">
+          <h3>API summary</h3>
+          <p>Full reference: <a href="https://sandbox.abdm.gov.in/docs/healthid" target="_blank" rel="noopener">sandbox.abdm.gov.in/docs/healthid</a></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Category</th><th>Endpoint</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Registration</td><td><code>v1/registration/aadhaar/generateOtp</code></td><td>Generate Aadhaar OTP</td></tr>
+                <tr><td>Registration</td><td><code>v1/registration/aadhaar/verifyOTP</code></td><td>Verify Aadhaar OTP</td></tr>
+                <tr><td>Registration</td><td><code>v1/registration/aadhaar/createHealthIdWithPreVerified</code></td><td>Create ABHA via Aadhaar</td></tr>
+                <tr><td>Registration</td><td><code>v1/registration/aadhaar/verifyBio</code></td><td>Verify via biometric (PID block)</td></tr>
+                <tr><td>Registration</td><td><code>v2/registration/mobile/generateOtp</code></td><td>Generate mobile OTP for registration</td></tr>
+                <tr><td>Registration</td><td><code>v2/document/validate</code></td><td>Validate DL/PAN demographics</td></tr>
+                <tr><td>Registration</td><td><code>v2/document</code></td><td>Create ABHA via DL/PAN</td></tr>
+                <tr><td>Auth</td><td><code>v1/auth/cert</code></td><td>Get RSA public certificate</td></tr>
+                <tr><td>Auth</td><td><code>v2/auth/init</code></td><td>Initiate authentication</td></tr>
+                <tr><td>Auth</td><td><code>v1/auth/confirmWithAadhaarOtp</code></td><td>Confirm via Aadhaar OTP</td></tr>
+                <tr><td>Auth</td><td><code>v1/auth/confirmWithMobileOTP</code></td><td>Confirm via Mobile OTP</td></tr>
+                <tr><td>Forgot</td><td><code>v2/forgot/healthId/aadhaar/generateOtp</code></td><td>Retrieve ABHA via Aadhaar</td></tr>
+                <tr><td>Forgot</td><td><code>v1/forgot/healthId/mobile/generateOtp</code></td><td>Retrieve ABHA via mobile + demo</td></tr>
+                <tr><td>Profile</td><td><code>GET v1/account/profile</code></td><td>Fetch full account details</td></tr>
+                <tr><td>Profile</td><td><code>GET v1/account/qrCode</code></td><td>Get QR code (byte array)</td></tr>
+                <tr><td>Profile</td><td><code>v2/account/email/verification/send/otp</code></td><td>Send email OTP</td></tr>
+                <tr><td>Profile</td><td><code>v2/account/change/mobile/new/generateOTP</code></td><td>Start mobile update</td></tr>
+                <tr><td>Lifecycle</td><td><code>v2/account/profile/deactivate</code></td><td>Deactivate ABHA</td></tr>
+                <tr><td>Lifecycle</td><td><code>v2/auth/reactivate/init</code></td><td>Initiate reactivation</td></tr>
+                <tr><td>Lifecycle</td><td><code>v2/auth/reactivate</code></td><td>Complete reactivation</td></tr>
+                <tr><td>Lifecycle</td><td><code>v2/account/profile/delete</code></td><td>Permanently delete ABHA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ERRORS -->
+        <div class="doc-section" id="doc-errors">
+          <h3>Error codes</h3>
+          <p>Common errors you'll encounter during integration, with their product-layer meaning.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Code</th><th>Message</th><th>PM / UX note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>HIS-1013</code></td><td>OTP incorrect</td><td>Show retry count. Lock after 3 attempts.</td></tr>
+                <tr><td><code>HIS-1015</code></td><td>ABHA already exists with these details</td><td>Surface "Login instead?" in registration UI.</td></tr>
+                <tr><td><code>HIS-1023</code></td><td>Wait 30s before resending OTP</td><td>Show countdown timer on resend button.</td></tr>
+                <tr><td><code>HIS-1036</code></td><td>Transaction expired</td><td>Restart flow. OTP sessions are short-lived (~10 min).</td></tr>
+                <tr><td><code>HIS-1039</code></td><td>Max failed attempts — locked 12 hrs</td><td>Show lockout message with unlock time.</td></tr>
+                <tr><td><code>HIS-1047</code></td><td>OTP/password not encrypted</td><td>Integration bug — ensure RSA encryption is applied.</td></tr>
+                <tr><td><code>HIS-1049</code></td><td>Consent flag not true</td><td>Always collect + send explicit user consent before ABHA creation.</td></tr>
+                <tr><td><code>HIS-1052</code></td><td>Mobile linked to 10 ABHA IDs already</td><td>Ask user to provide a different mobile number.</td></tr>
+                <tr><td><code>HIS-1056</code></td><td>OTP expired</td><td>Distinct from wrong OTP — prompt to resend.</td></tr>
+                <tr><td><code>HIS-3005</code></td><td>Aadhaar has no linked mobile</td><td>Offer DL/PAN registration path as fallback.</td></tr>
+                <tr><td><code>HIS-2021</code></td><td>Biometrics locked by Aadhaar holder</td><td>Offer OTP-based path instead of biometric.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;">Full error code list: see Annexure 2 of the NHA ABHA API documentation (Milestone 1, v1.0 Revision 1).</p>
+        </div>
+
+      </div><!-- end docs-content -->
+    </div><!-- end docs-grid -->
+  </div>
+</div><!-- end page-docs -->
+
+
+<footer>
+  Built as a product prototype by <strong>Sahil</strong> · Based on <a href="https://sandbox.abdm.gov.in/docs/healthid" target="_blank" rel="noopener">NHA ABHA API documentation</a> (Milestone 1, v1.0) ·
+  <a href="https://abdm.gov.in" target="_blank" rel="noopener">Ayushman Bharat Digital Mission</a>
+</footer>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showTab(name, el) {
+    ['records', 'consents', 'account'].forEach(t => {
+      document.getElementById('tab-' + t).style.display = t === name ? '' : 'none';
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    el.classList.add('active');
+    el.setAttribute('aria-selected', 'true');
+  }
+
+  function revokeConsent(id) {
+    document.getElementById(id).classList.add('revoked');
+    const btn = document.querySelector('#' + id + ' .revoke-btn');
+    if (btn) btn.textContent = 'Revoked';
+  }
+
+  function showDoc(name, el) {
+    document.querySelectorAll('.doc-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.docs-nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('doc-' + name).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
